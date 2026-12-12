@@ -32,6 +32,8 @@ Los ejemplos `test1_st7789_ec11.py`, `test2_st7789_ec11.py` y `test3_st7789_ec11
 
 ## Instalar y ejecutar
 
+Se ha seguido la instalación detallada en la revista [Cheap Chip](https://www.jorts.net/cheapchip/) en su [número 3](https://www.jorts.net/cheapchip/003/CheapChip-003.pdf) de Diciembre de 2026.
+
 Instala `python3-spidev`, Pillow y la distribución de `wiringpi`/wiringOP-Python que proporcione `import wiringpi`. Habilita SPI1 en el overlay y confirma los nombres de dispositivo y permisos:
 
 ```sh
