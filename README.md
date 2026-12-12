@@ -28,7 +28,7 @@ UART5 se ha deshabilitado en los overlays para liberar sus pines y usarlos como 
 | EC11 PUSH | 4 | RXD.5 / GPIO 227 | 10 |
 | KEY0 | 3 | TXD.5 / GPIO 226 | 8 |
 
-Los ejemplos `test1_st7789_ec11.py`, `test2_st7789_ec11.py` y `test3_st7789_ec11.py` ya están adaptados por ti a esta configuración. `PUSH` es el pulsador integrado en el EC11; `KEY0` es el botón independiente. Los GPIO deben recibir señales de 3,3 V y compartir GND con el módulo.
+Los ejemplos `test1_st7789_ec11.py`, `test2_st7789_ec11.py` y `test3_st7789_ec11.py` ya están adaptados a esta configuración. `PUSH` es el pulsador integrado en el EC11; `KEY0` es el botón independiente. Los GPIO deben recibir señales de 3,3 V y compartir GND con el módulo.
 
 ## Instalar y ejecutar
 
