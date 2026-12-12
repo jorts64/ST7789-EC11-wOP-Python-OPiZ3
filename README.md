@@ -1,7 +1,7 @@
 
 # ST7789 + EC11 para Orange Pi Zero 3
 
-Port Linux de la librería MicroPython de Jordi Orts. Mantiene sus nombres de clases y el modelo de uso: `ST7789`, `ST7789Graphics`, `EC11`, `color565()`, dibujo en framebuffer y `show()` para actualizar la pantalla. La plataforma cambia `machine.Pin/SPI` y `framebuf` por `wiringOP-Python`, `spidev` y un framebuffer RGB565 en Python.
+Port Linux de la [librería MicroPython](https://github.com/jorts64/MicroPythonLibrariesS2mini/tree/main/TFT%20ST7789%20con%20encoder%20EC11) de Jordi Orts. Mantiene sus nombres de clases y el modelo de uso: `ST7789`, `ST7789Graphics`, `EC11`, `color565()`, dibujo en framebuffer y `show()` para actualizar la pantalla. La plataforma cambia `machine.Pin/SPI` y `framebuf` por `wiringOP-Python`, `spidev` y un framebuffer RGB565 en Python.
 
 ## API portada
 
@@ -51,3 +51,20 @@ Copia juntos `st7789_ec11.py`, `vga2_fonts_8x8.py` y `vga2_fonts_8x16.py`. Los P
 
 Los tres ejemplos conservan el patrón de uso de la librería original: inicializar `spi`, `lcd`, `gfx` y `knob`, dibujar en `gfx`, actualizar con `gfx.show()` y consultar el encoder en un bucle. En Orange Pi, `EC11` recibe números wPi y el SPI se abre mediante `spidev`.
 
+## Conversion de imágenes
+
+Con esta orden en un PC con Debian 13 que tenga ImageMagick 7 se puede convertir una imagen (entrada.jpg) a un archivo PNG (salida.png) que cumple los requisitos de gfx.draw_png. La imagen resultante tendrá un tamaño 320x240, con fondo negro y centrada en caso necesario:
+
+~~~
+magick entrada.jpg \
+  -auto-orient \
+  -background black -alpha remove -alpha off \
+  -resize 320x240 \
+  -gravity center -extent 320x240 \
+  -depth 8 -interlace none \
+  PNG24:salida.png
+~~~
+
+|![TFT 1.8" anterior](img/TFTa.png)|![TFT 2.4" anterior](img/TFTb.png)|
+| --- | --- |
+|![TFT 1.8" posterior](img/TFTc.png)|![TFT 2.4" posterior](img/TFTd.png)|
